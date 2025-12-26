@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --dark-pink: #d81b60;
+            --soft-white: #fffafa;
+            --bg-gradient: linear-gradient(135deg, #fff5f7 0%, #fce4ec 100%);
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating background items */
+        .floating-item {
+            position: absolute;
+            bottom: -100px;
+            animation: floatUp 10s linear infinite;
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+            white-space: nowrap;
+            color: var(--dark-pink);
+            font-weight: 500;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        #front-page {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+        }
+
+        .photo-wrapper {
+            perspective: 1000px;
+            margin-bottom: 30px;
+        }
+
+        .polaroid-frame {
+            background: white;
+            padding: 15px 15px 45px 15px;
+            box-shadow: 0 20px 40px rgba(216, 27, 96, 0.15);
+            border-radius: 4px;
+            transform: rotate(-3deg);
+            animation: entrance 1.2s ease-out, heartbeat 3s ease-in-out infinite;
+        }
+
+        .mahak-img {
+            width: 260px;
+            height: auto;
+            max-height: 380px;
+            border-radius: 2px;
+            display: block;
+            object-fit: contain;
+        }
+
+        .polaroid-caption {
+            margin: 18px 0 0 0;
+            font-family: 'Brush Script MT', cursive, sans-serif;
+            font-size: 28px;
+            color: var(--dark-pink);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1) rotate(-3deg); }
+            50% { transform: scale(1.03) rotate(-1deg); }
+        }
+
+        .surprise-btn {
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.3);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1001;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(255, 133, 162, 0.2);
+            text-align: center;
+            z-index: 10;
+            width: 85%;
+            max-width: 360px;
+            border: 2px solid #ffffff;
+            display: none;
+            animation: cardPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .name-header { color: var(--dark-pink); font-size: 28px; font-weight: bold; margin-bottom: 5px; }
+        .sub-header { color: #888; font-size: 14px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .typewriter-text {
+            min-height: 100px;
+            font-weight: 500;
+            color: #444;
+            font-size: 19px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            height: 60px;
+            align-items: center;
+            position: relative;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .yes-btn { background: var(--dark-pink); color: white; }
+        .no-btn { background: #f0f0f0; color: #999; position: relative; }
+
+        #final-msg {
+            display: none;
+            margin-top: 10px;
+            color: var(--dark-pink);
+            font-weight: bold;
+            font-size: 22px;
+            animation: fadeIn 1.5s;
+        }
+
+        #music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 50px;
+            padding: 10px 15px;
+            cursor: pointer;
+            z-index: 100;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="romanticSong" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-acousticbreeze.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="front-page">
+        <div class="photo-wrapper">
+            <div class="polaroid-frame">
+                <img src="https://i.ibb.co/4nYdctZk/4nYdctZk.jpg" alt="Mahak" class="mahak-img">
+                <p class="polaroid-caption">Birthday Girl ✨</p>
+            </div>
+        </div>
+        <h2 style="color: var(--dark-pink); margin-bottom: 30px;">A special message for Mahak</h2>
+        <button class="surprise-btn" onclick="revealSurprise()">
+            <span>Open with Love</span> ❤️
+        </button>
+    </div>
+
+    <button id="music-btn" onclick="toggleMusic()">🎵 Music: On</button>
+
+    <div class="card" id="main-card">
+        <div id="emoji-header" style="font-size: 40px; margin-bottom: 10px;">🌸</div>
+        <span class="name-header">Happy Birthday, Mahak!</span>
+        <div class="sub-header">You deserve the world</div>
+
+        <div id="question-container">
+            <div id="typewriter" class="typewriter-text"></div>
+            <div class="btn-group" id="btn-group">
+                <button class="yes-btn btn" id="yes-btn" onclick="handleYes()">Yes</button>
+                <button id="no-btn" class="no-btn btn" onmouseover="moveNoButton()" onclick="handleNo()">No</button>
+            </div>
+        </div>
+
+        <div id="final-msg"></div>
+    </div>
+
+    <script>
+        const song = document.getElementById("romanticSong");
+        const musicBtn = document.getElementById("music-btn");
+        let isPlaying = false;
+        let floatingInterval = setInterval(createFloatingItem, 600);
+
+        function createFloatingItem() {
+            const item = document.createElement('div');
+            item.classList.add('floating-item');
+            // Added your requested line to the floating background items
+            const items = ['❤️', '💖', '✨', '🌸', '🧿', '🦋', 'apni crush ko patane ke liya kya nhi kr na padh tha'];
+            const selected = items[Math.floor(Math.random() * items.length)];
+            item.innerHTML = selected;
+            item.style.left = Math.random() * 90 + 'vw';
+            
+            if(selected.length > 5) {
+                item.style.fontSize = '14px';
+                item.style.opacity = '0.5';
+            } else {
+                item.style.fontSize = Math.random() * 20 + 15 + 'px';
+            }
+            item.style.animationDuration = (Math.random() * 5 + 7) + 's';
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 10000);
+        }
+
+        function revealSurprise() {
+            song.play().catch(e => console.log("Play blocked"));
+            isPlaying = true;
+            document.getElementById('front-page').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('front-page').style.display = 'none';
+                document.getElementById('main-card').style.display = 'block';
+                document.getElementById('music-btn').style.display = 'block';
+                type(); 
+            }, 1000);
+        }
+
+        function toggleMusic() {
+            if (isPlaying) { song.pause(); musicBtn.innerHTML = "🎵 Music: Off"; }
+            else { song.play(); musicBtn.innerHTML = "🎵 Music: On"; }
+            isPlaying = !isPlaying;
+        }
+
+        const lines = [
+            "Do you know you have the most beautiful smile I've ever seen? 😊",
+            "On your birthday, I want to promise you one thing...",
+            "I'll always be there to cheer for you, no matter what. 🧿",
+            "pasand kr ti hai mujhe? 😉"
+        ];
+
+        let currentLine = 0;
+        let charIndex = 0;
+        const element = document.getElementById("typewriter");
+
+        function type() {
+            if (charIndex < lines[currentLine].length) {
+                element.innerHTML += lines[currentLine].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, 40);
+            }
+        }
+
+        // Handle alerts for earlier questions
+        function handleNo() {
+            if (currentLine < 3) {
+                alert("Incorrect answer! 🥺 Use the Yes button please! ✨");
+            } else {
+                moveNoButton();
+            }
+        }
+
+        // Make the button run away on the last question without an alert
+        function moveNoButton() {
+            if (currentLine === 3) {
+                const btn = document.getElementById('no-btn');
+                const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+                const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+                
+                btn.style.position = "fixed";
+                btn.style.left = x + "px";
+                btn.style.top = y + "px";
+                btn.style.zIndex = "1002";
+                btn.innerText = "No way! 😜";
+            }
+        }
+
+        function handleYes() {
+            const noBtn = document.getElementById('no-btn');
+            noBtn.style.position = "relative";
+            noBtn.style.left = "0";
+            noBtn.style.top = "0";
+            noBtn.innerText = "No";
+
+            currentLine++;
+            if (currentLine < lines.length) {
+                element.innerHTML = "";
+                charIndex = 0;
+                type();
+            } else {
+                showFinalMessage();
+            }
+        }
+
+        function showFinalMessage() {
+            document.getElementById('question-container').style.display = 'none';
+            document.getElementById('emoji-header').innerHTML = "✨ 🎂 ✨";
+            const final = document.getElementById('final-msg');
+            final.style.display = 'block';
+            final.innerHTML = `
+                <div style="font-size: 20px; line-height: 1.6;">
+                    I knew it! ❤️<br>
+                    Happy Birthday again, Mahak!<br>
+                    <span style="font-size: 15px; font-weight: normal; color: #666;">
+                        May this year bring you as much happiness as you bring to everyone else. 🧿🌸
+                    </span>
+                    <br><br>
+                    <span style="color: var(--dark-pink); font-size: 18px;">Stay Amazing! ✨</span>
+                </div>
+            `;
+            clearInterval(floatingInterval);
+            floatingInterval = setInterval(createFloatingItem, 150);
+        }
+    </script>
+</body>
+</html>
